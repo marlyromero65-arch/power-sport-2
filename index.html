@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ecommerce Ropa Deportiva - Marly Romero</title>
+  <style>
+    :root {
+      --bg: #1e102e;
+      --panel: #2d184a;
+      --card: #3a2561;
+      --accent: #b47cff;
+      --accent2: #9a4dff;
+      --text: #f9f9ff;
+      --border: #6541b3;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", Roboto, sans-serif;
+      margin: 0;
+      padding: 20px;
+    }
+
+    header {
+      text-align: center;
+      background: var(--panel);
+      padding: 20px;
+      border-radius: 14px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    #productos {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .producto {
+      background: var(--card);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      padding: 12px;
+    }
+
+    .producto img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .producto h3 {
+      margin: 10px 0 4px;
+      color: var(--accent);
+    }
+
+    .producto p {
+      margin: 0 0 6px;
+    }
+
+    .producto button {
+      background: var(--accent2);
+      border: none;
+      color: white;
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .producto button:hover {
+      background: var(--accent);
+    }
+
+    .carrito {
+      background: var(--panel);
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 30px;
+      max-width: 600px;
+      margin-inline: auto;
+    }
+
+    .carrito h2 {
+      text-align: center;
+      color: var(--accent);
+    }
+
+    #lista-carrito {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0;
+    }
+
+    #lista-carrito li {
+      background: var(--card);
+      border-radius: 8px;
+      margin-bottom: 6px;
+      padding: 8px;
+      border: 1px solid var(--border);
+    }
+
+    #total {
+      font-weight: bold;
+      color: var(--accent2);
+    }
+
+    .acciones {
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .acciones button {
+      border: none;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin: 5px;
+      color: white;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .vaciar { background: #d63384; }
+    .finalizar { background: var(--accent2); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🏋️‍♀️ Ropa Deportiva - Marly Romero</h1>
+    <p>Estilo, fuerza y actitud 💜</p>
+  </header>
+
+  <main>
+    <section id="productos"></section>
+
+    <section class="carrito">
+      <h2>🧾 Carrito de Compras (0)</h2>
+      <ul id="lista-carrito"></ul>
+      <p>Total: <span id="total">$0.00</span> COP</p>
+
+      <div class="acciones">
+        <button class="vaciar" onclick="vaciarCarrito()">🧹 Vaciar</button>
+        <button class="finalizar" onclick="finalizarCompra()">✅ Finalizar</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // --- Datos base ---
+    const productos = [
+      {
+        id: 1,
+        nombre: "Licra deportiva para dama",
+        precio: 25.00,
+        imagen: "https://th.bing.com/th/id/OIP.WuSn_L5AGTPSR3rOYWGUZgHaHa?w=157&h=180&c=7&r=0&o=7&pid=1.7&rm=3"
+      },
+      {
+        id: 2,
+        nombre: "Conjuntos deportivos",
+        precio: 18.00,
+        imagen: "data:image/webp;base64,UklGRt4XAABXRUJQVlA4INIXAACQXQCdASqDALQAPp0+l0kloyGhLph8eLATiWUAx6DszV3u3ynPDuVL4afpvBvyl/J/cz2OcjdpX2LdEenn/Q8R/lTqHezvBx3gNr/QO9tvvX/U9Cr6/ze+0XsBfz/z2/5P/I8d/8Z/v/YF/n/95/6v+H/Jn6f/8/9t/RJ9X//H/VfAZ..."
+      },
+      {
+        id: 3,
+        nombre: "Chaqueta rompe vientos",
+        precio: 30.00,
+        imagen: "data:image/webp;base64,UklGRioMAABXRUJQVlA4IB4MAADQRgCdASq2AMYAPp1GnUmlpCKhKvSLGLATiWkA1t6fKfricnr0Bd0f77xnkGpy/KJZtn3v/q+wR/L/8R6y3+35Zn3HlAH0XoQmsphnn8UbgZ68h48g8w..."
+      },
+      {
+        id: 4,
+        nombre: "Short deportivo",
+        precio: 18.00,
+        imagen: "https://th.bing.com/th/id/OIP.xQsIgmDf3bIXgBRy-zcXEgHaJ3?w=139&h=185&c=7&r=0&o=7&pid=1.7&rm=3"
+      },
+      {
+        id: 5,
+        nombre: "Conjunto completo para dama",
+        precio: 22.00,
+        imagen: "https://th.bing.com/th/id/OIP.QAMFaFhTv495EUMuRRCTjAHaHa?w=160&h=180&c=7&r=0&o=7&pid=1.7&rm=3"
+      }
+    ];
+
+    const carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+    const contenedorProductos = document.getElementById("productos");
+    const listaCarrito = document.getElementById("lista-carrito");
+    const totalCarrito = document.getElementById("total");
+
+    // Mostrar productos
+    function mostrarProductos() {
+      contenedorProductos.innerHTML = "";
+      productos.forEach(prod => {
+        const div = document.createElement("div");
+        div.className = "producto";
+        div.innerHTML = `
+          <img src="${prod.imagen}" alt="${prod.nombre}">
+          <h3>${prod.nombre}</h3>
+          <p>Precio: $${prod.precio.toFixed(2)} COP</p>
+          <button onclick="agregarAlCarrito(${prod.id})">Agregar al carrito</button>
+        `;
+        contenedorProductos.appendChild(div);
+      });
+    }
+
+    function agregarAlCarrito(id) {
+      const item = carrito.find(p => p.id === id);
+      if (item) {
+        item.cantidad++;
+      } else {
+        const producto = productos.find(p => p.id === id);
+        carrito.push({ ...producto, cantidad: 1 });
+      }
+      guardarYActualizar();
+    }
+
+    function actualizarCarrito() {
+      listaCarrito.innerHTML = "";
+      let total = 0;
+      let totalItems = 0;
+
+      carrito.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = `${item.nombre} x${item.cantidad} - $${(item.precio * item.cantidad).toFixed(2)}`;
+        listaCarrito.appendChild(li);
+        total += item.precio * item.cantidad;
+        totalItems += item.cantidad;
+      });
+
+      totalCarrito.textContent = total.toFixed(2);
+      document.querySelector(".carrito h2").textContent = `🧾 Carrito de Compras (${totalItems})`;
+    }
+
+    function vaciarCarrito() {
+      if (confirm("¿Deseas vaciar el carrito?")) {
+        carrito.length = 0;
+        guardarYActualizar();
+      }
+    }
+
+    function finalizarCompra() {
+      if (carrito.length === 0) {
+        alert("Tu carrito está vacío 🛍️");
+        return;
+      }
+      alert("🎉 ¡Gracias por tu compra en Marly Romero! Pronto recibirás confirmación.");
+      carrito.length = 0;
+      guardarYActualizar();
+    }
+
+    function guardarYActualizar() {
+      localStorage.setItem("carrito", JSON.stringify(carrito));
+      actualizarCarrito();
+    }
+
+    // Inicialización
+    mostrarProductos();
+    actualizarCarrito();
+  </script>
+</body>
+</html>
